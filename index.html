@@ -4,9 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Face and Body Soap | Turmeric & Kojic Acid Brightening Bar</title>
+
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
             --bg: #070605;
@@ -569,6 +575,7 @@
         }
 
         .btn-whatsapp:hover { filter: brightness(1.06); transform: translateY(-2px); }
+        .btn-whatsapp:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
         .wa-direct-note {
             text-align: center;
@@ -821,7 +828,7 @@
                     <input type="text" id="custLocation" class="glass-input" placeholder="Delivery Location (e.g. East Legon, Accra)">
                 </div>
 
-                <button type="button" class="btn-whatsapp" onclick="submitWhatsAppOrder()">
+                <button type="button" class="btn-whatsapp" id="orderBtn" onclick="submitWhatsAppOrder()">
                     Order on WhatsApp
                 </button>
                 <div class="wa-direct-note" id="waDisplayNote">WhatsApp Order Line: Coming Soon</div>
@@ -834,22 +841,70 @@
     </main>
 
     <script>
-        // ==========================================
-        // FILL IN YOUR WHATSAPP NUMBER & PRICES HERE
-        // ==========================================
+        // ============================================================
+        // STORE CONFIGURATION — FILL IN YOUR DETAILS WHENEVER READY
+        // ============================================================
         const STORE_CONFIG = {
             businessName: "Face and Body Soap",
-            whatsappNumber: null,   // e.g. "233541234567" (no + sign)
+            whatsappNumber: null,      // e.g. "233541234567" (no + sign)
             currency: "GH₵",
-            heroOriginalPrice: null, // Optional strikethrough price e.g. 90
+            currencyCode: "GHS",
+            heroOriginalPrice: null,   // Optional strikethrough price e.g. 90
             bundles: [
-                { label: "1 Bar (Starter)", price: null },
-                { label: "2 Bars (Glow Duo)", price: null },
-                { label: "3 Bars (Value Pack)", price: null }
-            ]
+                { label: "1 Bar (Starter)", qty: 1, price: null },
+                { label: "2 Bars (Glow Duo)", qty: 2, price: null },
+                { label: "3 Bars (Value Pack)", qty: 3, price: null }
+            ],
+
+            // Meta Pixel (set your Pixel ID string to activate tracking)
+            metaPixelId: null,         // e.g. "1575298384075202"
+
+            // Supabase Order Logging (set URL & Anon Key to log orders)
+            supabaseUrl: null,         // e.g. "https://xxxxx.supabase.co"
+            supabaseAnonKey: null,     // e.g. "eyJhbGciOi..."
+            supabaseTable: "soap_orders"
         };
 
         let selectedBundleIdx = 0;
+        let supabaseClient = null;
+
+        // 1. Initialize Meta Pixel dynamically if configured
+        function initMetaPixel() {
+            if (!STORE_CONFIG.metaPixelId) return;
+            !function(f,b,e,v,n,t,s){
+                if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+                n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+                if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+                n.queue=[];t=b.createElement(e);t.async=!0;
+                t.src=v;s=b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t,s);
+            }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+
+            fbq('init', STORE_CONFIG.metaPixelId);
+            fbq('track', 'PageView');
+            fbq('track', 'ViewContent', {
+                content_name: 'Turmeric & Kojic Acid Face & Body Soap',
+                content_type: 'product',
+                currency: STORE_CONFIG.currencyCode,
+                value: Number(STORE_CONFIG.bundles[0].price) || 0
+            });
+        }
+
+        function trackPixel(eventName, params = {}) {
+            if (typeof window.fbq === 'function' && STORE_CONFIG.metaPixelId) {
+                window.fbq('track', eventName, params);
+            }
+        }
+
+        // 2. Initialize Supabase client if configured
+        function initSupabase() {
+            if (STORE_CONFIG.supabaseUrl && STORE_CONFIG.supabaseAnonKey && window.supabase) {
+                supabaseClient = window.supabase.createClient(
+                    STORE_CONFIG.supabaseUrl,
+                    STORE_CONFIG.supabaseAnonKey
+                );
+            }
+        }
 
         function formatPrice(val) {
             return val !== null && val !== undefined && val !== ""
@@ -857,7 +912,11 @@
                 : "Price TBD";
         }
 
+        // 3. Boot Store UI
         (function initStore() {
+            initMetaPixel();
+            initSupabase();
+
             document.getElementById('heroPriceNow').textContent = formatPrice(STORE_CONFIG.bundles[0].price);
 
             if (STORE_CONFIG.heroOriginalPrice !== null && STORE_CONFIG.heroOriginalPrice !== "") {
@@ -884,14 +943,17 @@
             selectedBundleIdx = idx;
             document.querySelectorAll('.bundle-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+
+            const b = STORE_CONFIG.bundles[idx];
+            trackPixel('AddToCart', {
+                content_name: b.label,
+                content_type: 'product',
+                currency: STORE_CONFIG.currencyCode,
+                value: Number(b.price) || 0
+            });
         }
 
-        function submitWhatsAppOrder() {
-            if (!STORE_CONFIG.whatsappNumber) {
-                alert("WhatsApp order number hasn't been added yet. Set whatsappNumber in STORE_CONFIG to activate orders.");
-                return;
-            }
-
+        async function submitWhatsAppOrder() {
             const name = document.getElementById('custName').value.trim();
             const phone = document.getElementById('custPhone').value.trim();
             const loc = document.getElementById('custLocation').value.trim();
@@ -902,6 +964,54 @@
             }
 
             const bundle = STORE_CONFIG.bundles[selectedBundleIdx];
+            const numericPrice = Number(bundle.price) || 0;
+            const btn = document.getElementById('orderBtn');
+
+            btn.disabled = true;
+            btn.textContent = "Processing Order...";
+
+            // Track InitiateCheckout & Purchase on Meta Pixel
+            trackPixel('InitiateCheckout', {
+                content_name: bundle.label,
+                num_items: bundle.qty,
+                currency: STORE_CONFIG.currencyCode,
+                value: numericPrice
+            });
+
+            // Log Order to Supabase (if configured)
+            if (supabaseClient) {
+                try {
+                    const { error } = await supabaseClient
+                        .from(STORE_CONFIG.supabaseTable)
+                        .insert([{
+                            customer_name: name,
+                            phone_number: phone,
+                            delivery_location: loc,
+                            bundle_label: bundle.label,
+                            quantity: bundle.qty,
+                            total_price: bundle.price !== null ? numericPrice : null
+                        }]);
+                    if (error) console.error("Supabase log error:", error.message);
+                } catch (err) {
+                    console.error("Supabase request failed:", err);
+                }
+            }
+
+            trackPixel('Purchase', {
+                content_name: bundle.label,
+                num_items: bundle.qty,
+                currency: STORE_CONFIG.currencyCode,
+                value: numericPrice
+            });
+
+            btn.disabled = false;
+            btn.textContent = "Order on WhatsApp";
+
+            if (!STORE_CONFIG.whatsappNumber) {
+                alert("Order logged! Add your whatsappNumber in STORE_CONFIG to also redirect customers to WhatsApp.");
+                return;
+            }
+
             const priceText = formatPrice(bundle.price);
             const msg = `Hello ${STORE_CONFIG.businessName}! I'd like to order the Turmeric & Kojic Acid Soap:%0A%0A` +
                         `• Package: ${bundle.label} (${priceText})%0A` +
