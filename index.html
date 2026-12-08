@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face and Body Soap | Turmeric & Kojic Acid Brightening Bar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #070605;
+            --surface: rgba(255, 255, 255, 0.045);
+            --surface-hover: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.10);
+            --border-gold: rgba(245, 158, 11, 0.35);
+            --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+            --text: #faf8f5;
+            --muted: #a8a29e;
+            --dim: #78716c;
+
+            --amber: #f59e0b;
+            --amber-light: #fcd34d;
+            --amber-glow: rgba(245, 158, 11, 0.28);
+            --whatsapp: #25d366;
+            --whatsapp-glow: rgba(37, 211, 102, 0.32);
+
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 0%, #1c1208 0%, #070605 70%);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.38;
+        }
+
+        .orb-1 {
+            width: 560px; height: 560px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.42), transparent 70%);
+            top: -180px; left: -120px;
+        }
+
+        .orb-2 {
+            width: 520px; height: 520px;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.32), transparent 70%);
+            top: 28%; right: -160px;
+        }
+
+        .orb-3 {
+            width: 480px; height: 480px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.22), transparent 70%);
+            bottom: -140px; left: 20%;
+        }
+
+        .glass {
+            background: var(--surface);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid var(--border);
+            box-shadow: var(--highlight), 0 18px 42px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Big Top Promo Banner */
+        .mega-banner {
+            position: relative;
+            z-index: 110;
+            background: linear-gradient(135deg, #d97706 0%, #b45309 50%, #92400e 100%);
+            border-bottom: 1px solid rgba(252, 211, 77, 0.35);
+            padding: 16px 20px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(217, 119, 6, 0.35);
+        }
+
+        .mega-banner-kicker {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            background: rgba(0, 0, 0, 0.28);
+            color: #fef3c7;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .mega-banner h2 {
+            font-size: clamp(1.05rem, 2.8vw, 1.4rem);
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            color: #ffffff;
+            margin-bottom: 3px;
+        }
+
+        .mega-banner p {
+            font-size: 0.84rem;
+            color: #fef3c7;
+            font-weight: 500;
+        }
+
+        /* Sticky Navbar */
+        .nav-wrap {
+            position: sticky;
+            top: 12px;
+            z-index: 100;
+            max-width: 1140px;
+            margin: 14px auto 0;
+            padding: 0 16px;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 18px;
+            border-radius: 999px;
+            background: rgba(14, 11, 8, 0.72);
+            backdrop-filter: blur(22px) saturate(170%);
+            -webkit-backdrop-filter: blur(22px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: var(--highlight), 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-dot {
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fde68a, #f59e0b);
+            box-shadow: 0 0 12px var(--amber);
+        }
+
+        .nav-links { display: none; gap: 26px; }
+        @media (min-width: 768px) { .nav-links { display: flex; } }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: #ffffff; }
+
+        .nav-btn {
+            text-decoration: none;
+            background: linear-gradient(135deg, #fcd34d, #f59e0b);
+            color: #0b0805;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 9px 18px;
+            border-radius: 999px;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px var(--amber-glow);
+        }
+
+        .nav-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 36px 16px 96px;
+        }
+
+        @media (min-width: 768px) { .container { padding: 48px 24px 110px; } }
+
+        /* Hero Product Showcase */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            align-items: center;
+            margin-bottom: 64px;
+        }
+
+        @media (min-width: 860px) {
+            .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 48px; }
+        }
+
+        .gallery-card { border-radius: var(--radius-xl); padding: 18px; position: relative; }
+
+        .main-img-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 20px;
+            background: #ffffff;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .main-img-wrap img {
+            width: 100%; height: 100%;
+            object-fit: contain;
+            padding: 14px;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-badge {
+            position: absolute;
+            top: 14px; left: 14px;
+            background: rgba(12, 10, 8, 0.85);
+            color: var(--amber-light);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(252, 211, 77, 0.35);
+            backdrop-filter: blur(10px);
+        }
+
+        .thumbs-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+        .thumb-btn {
+            background: #ffffff;
+            border: 2px solid transparent;
+            border-radius: 14px;
+            aspect-ratio: 1 / 1;
+            padding: 6px;
+            cursor: pointer;
+            overflow: hidden;
+            opacity: 0.65;
+            transition: var(--transition);
+        }
+
+        .thumb-btn.active, .thumb-btn:hover {
+            opacity: 1;
+            border-color: var(--amber);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px var(--amber-glow);
+        }
+
+        .thumb-btn img { width: 100%; height: 100%; object-fit: contain; }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            color: var(--amber-light);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.4rem, 5.5vw, 3.7rem);
+            font-weight: 700;
+            line-height: 1.04;
+            letter-spacing: -0.5px;
+            margin-bottom: 14px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 65%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 0.98rem;
+            color: var(--muted);
+            margin-bottom: 22px;
+            line-height: 1.65;
+        }
+
+        .quick-specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .spec-box {
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid var(--border);
+        }
+
+        .spec-val { font-size: 1rem; font-weight: 800; color: var(--amber-light); }
+        .spec-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+
+        .price-box { display: flex; align-items: baseline; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+        .price-now { font-size: 1.9rem; font-weight: 800; color: #ffffff; }
+        .price-old { font-size: 1rem; color: var(--dim); text-decoration: line-through; }
+
+        .price-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #fef3c7;
+            background: rgba(245, 158, 11, 0.22);
+            border: 1px solid var(--border-gold);
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .hero-cta-row { display: flex; flex-direction: column; gap: 12px; }
+        @media (min-width: 480px) { .hero-cta-row { flex-direction: row; } }
+
+        .btn-gold {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #fcd34d, #f59e0b);
+            color: #0b0805;
+            font-weight: 800;
+            font-size: 0.94rem;
+            padding: 15px 24px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 28px var(--amber-glow);
+            transition: var(--transition);
+        }
+
+        .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 15px 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.11); }
+
+        .section { margin-bottom: 68px; }
+
+        .section-head { text-align: center; max-width: 620px; margin: 0 auto 32px; }
+        .section-head h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4.5vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+        .section-head p { font-size: 0.94rem; color: var(--muted); }
+
+        .benefits-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+        @media (min-width: 720px) { .benefits-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .benefit-card { border-radius: var(--radius-lg); padding: 24px; transition: var(--transition); }
+        .benefit-card:hover { background: var(--surface-hover); border-color: var(--border-gold); transform: translateY(-3px); }
+
+        .benefit-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+        }
+
+        .benefit-card h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 6px; }
+        .benefit-card p { font-size: 0.88rem; color: var(--muted); }
+
+        .ingredients-wrap { border-radius: var(--radius-xl); padding: 28px; }
+
+        .ing-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
+        @media (min-width: 680px) { .ing-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 980px) { .ing-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .ing-item {
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        .ing-item strong { display: block; color: var(--amber-light); font-size: 0.94rem; margin-bottom: 4px; }
+        .ing-item span { font-size: 0.82rem; color: var(--muted); }
+
+        .full-inci {
+            background: rgba(245, 158, 11, 0.06);
+            border: 1px dashed rgba(245, 158, 11, 0.3);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-size: 0.8rem;
+            color: #e7e5e4;
+        }
+
+        .full-inci strong {
+            color: var(--amber-light);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .split-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+        @media (min-width: 820px) { .split-grid { grid-template-columns: 1fr 1fr; } }
+
+        .info-panel { border-radius: var(--radius-xl); padding: 28px; }
+        .info-panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; margin-bottom: 14px; }
+
+        .steps-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .steps-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.9rem; color: #e7e5e4; }
+
+        .step-num {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid var(--border-gold);
+            color: var(--amber-light);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .meta-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+        .meta-table tr { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        .meta-table tr:last-child { border-bottom: none; }
+        .meta-table td { padding: 11px 0; }
+        .meta-table td:first-child { color: var(--muted); font-weight: 600; width: 42%; }
+        .meta-table td:last-child { color: #ffffff; font-weight: 600; }
+
+        .about-card {
+            border-radius: var(--radius-xl);
+            padding: 32px 26px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(255, 255, 255, 0.03));
+            border-color: rgba(245, 158, 11, 0.25);
+        }
+
+        .about-card h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem, 4vw, 2.5rem); margin-bottom: 12px; }
+        .about-card p { color: #d6d3d1; font-size: 0.95rem; margin-bottom: 14px; line-height: 1.7; }
+        .about-card p:last-child { margin-bottom: 0; }
+
+        .order-card {
+            border-radius: var(--radius-xl);
+            padding: 30px 24px;
+            max-width: 720px;
+            margin: 0 auto;
+            border-color: var(--border-gold);
+        }
+
+        .bundle-options { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+        @media (min-width: 560px) { .bundle-options { grid-template-columns: repeat(3, 1fr); } }
+
+        .bundle-btn {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 12px;
+            color: #ffffff;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .bundle-btn.active {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: var(--amber);
+            box-shadow: 0 0 24px rgba(245, 158, 11, 0.2);
+        }
+
+        .bundle-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+        .bundle-price { font-size: 1.15rem; font-weight: 800; color: var(--amber-light); }
+        .bundle-sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+
+        .glass-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.42);
+            border: 1px solid var(--border);
+            color: #ffffff;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .glass-input:focus { border-color: var(--amber); }
+
+        .btn-whatsapp {
+            width: 100%;
+            background: var(--whatsapp);
+            color: #ffffff;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            box-shadow: 0 10px 28px var(--whatsapp-glow);
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp:hover { filter: brightness(1.06); transform: translateY(-2px); }
+
+        .wa-direct-note {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .footer {
+            text-align: center;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+            color: var(--dim);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- BIG PROMOTIONAL BANNER -->
+    <div class="mega-banner">
+        <div class="mega-banner-kicker">✨ Glow Naturally • Face & Body Formula</div>
+        <h2>TURMERIC & KOJIC ACID BRIGHTENING SOAP — FRESH STOCK AVAILABLE!</h2>
+        <p>Packed with Vitamin C, Retinol, Collagen, Hyaluronic Acid & Shea Butter • Fast Delivery & Pay on Delivery</p>
+    </div>
+
+    <!-- STICKY GLASS NAVBAR -->
+    <div class="nav-wrap">
+        <nav class="navbar">
+            <a href="#" class="brand"><span class="brand-dot"></span> Face and Body Soap</a>
+            <div class="nav-links">
+                <a href="#benefits">Benefits</a>
+                <a href="#ingredients">Ingredients</a>
+                <a href="#how-to-use">How to Use</a>
+                <a href="#about">About</a>
+            </div>
+            <a href="#order" class="nav-btn">Order Now</a>
+        </nav>
+    </div>
+
+    <main class="container">
+        <!-- HERO PRODUCT SHOWCASE -->
+        <section class="hero-grid">
+            <div class="gallery-card glass">
+                <div class="main-img-wrap">
+                    <span class="gallery-badge">100g • Face & Body</span>
+                    <img id="mainProductImg" src="1000688307.png" alt="Turmeric & Kojic Acid Face & Body Soap">
+                </div>
+                <div class="thumbs-row">
+                    <button class="thumb-btn active" onclick="setPhoto('1000688307.png', this)" aria-label="Angle view">
+                        <img src="1000688307.png" alt="Angle view">
+                    </button>
+                    <button class="thumb-btn" onclick="setPhoto('1000688309.png', this)" aria-label="Front view">
+                        <img src="1000688309.png" alt="Front view">
+                    </button>
+                    <button class="thumb-btn" onclick="setPhoto('1000688308.png', this)" aria-label="Side texture view">
+                        <img src="1000688308.png" alt="Side texture view">
+                    </button>
+                    <button class="thumb-btn" onclick="setPhoto('1000688310.png', this)" aria-label="Ingredients label">
+                        <img src="1000688310.png" alt="Back label & ingredients">
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <div class="eyebrow">✦ 10-in-1 Brightening & Moisturizing Bar</div>
+                <h1 class="hero-title">Turmeric & <span>Kojic Acid</span> Face & Body Soap</h1>
+                <p class="hero-desc">
+                    Rich in Kojic Acid, pure Turmeric, and plant extracts designed to visibly brighten dull skin, fade dark spots, gently exfoliate with frosted particles, and lock in all-day softness without stripping your skin.
+                </p>
+
+                <div class="quick-specs">
+                    <div class="spec-box">
+                        <div class="spec-val">100g</div>
+                        <div class="spec-lbl">Net Weight</div>
+                    </div>
+                    <div class="spec-box">
+                        <div class="spec-val">3 Years</div>
+                        <div class="spec-lbl">Shelf Life</div>
+                    </div>
+                    <div class="spec-box">
+                        <div class="spec-val">Face & Body</div>
+                        <div class="spec-lbl">Dual Use</div>
+                    </div>
+                </div>
+
+                <div class="price-box">
+                    <span class="price-now" id="heroPriceNow">Price TBD</span>
+                    <span class="price-old" id="heroPriceOld"></span>
+                    <span class="price-tag">Pay on Delivery</span>
+                </div>
+
+                <div class="hero-cta-row">
+                    <a href="#order" class="btn-gold">Order Yours Today ↓</a>
+                    <a href="#ingredients" class="btn-outline">See Full Ingredients</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEY BENEFITS -->
+        <section class="section" id="benefits">
+            <div class="section-head">
+                <h2>Why Your Skin Will Love It</h2>
+                <p>Formulated to target uneven tone while keeping your skin barrier hydrated and smooth all day.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card glass">
+                    <div class="benefit-icon">✨</div>
+                    <h3>Brightens & Evens Tone</h3>
+                    <p>Kojic Acid, Turmeric, Vitamin C, and Glutathione work together to help fade dark spots, hyperpigmentation, and dullness.</p>
+                </div>
+                <div class="benefit-card glass">
+                    <div class="benefit-icon">💧</div>
+                    <h3>All-Day Moisture Lock</h3>
+                    <p>Infused with Shea Butter, Hyaluronic Acid, Glycerin, and Olive Oil so your skin feels soft and supple after every rinse.</p>
+                </div>
+                <div class="benefit-card glass">
+                    <div class="benefit-icon">🌿</div>
+                    <h3>Gentle Polish & Renewal</h3>
+                    <p>Fine frosted particles gently buff away dead skin while Retinol and Collagen support a smoother, firmer-looking complexion.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INGREDIENTS BREAKDOWN -->
+        <section class="section" id="ingredients">
+            <div class="section-head">
+                <h2>Powerhouse Active Ingredients</h2>
+                <p>Every bar combines clinically loved skincare actives with nourishing botanicals.</p>
+            </div>
+            <div class="ingredients-wrap glass">
+                <div class="ing-grid">
+                    <div class="ing-item">
+                        <strong>Kojic Acid & Turmeric</strong>
+                        <span>Helps brighten uneven areas, calm skin, and restore natural radiance.</span>
+                    </div>
+                    <div class="ing-item">
+                        <strong>Vitamin C & Glutathione</strong>
+                        <span>Antioxidant duo that supports a clearer, brighter, more luminous glow.</span>
+                    </div>
+                    <div class="ing-item">
+                        <strong>Retinol & Collagen</strong>
+                        <span>Supports smoother skin texture and a plump, youthful-looking bounce.</span>
+                    </div>
+                    <div class="ing-item">
+                        <strong>Hyaluronic Acid & Glycerin</strong>
+                        <span>Draws moisture into the skin to prevent tightness or dryness.</span>
+                    </div>
+                    <div class="ing-item">
+                        <strong>Shea Butter, Olive Oil & Vitamin E</strong>
+                        <span>Deeply nourishes, softens rough patches, and protects the skin barrier.</span>
+                    </div>
+                    <div class="ing-item">
+                        <strong>Lemon & Frosted Particles</strong>
+                        <span>Refreshes the skin and provides mild, everyday exfoliation.</span>
+                    </div>
+                </div>
+                <div class="full-inci">
+                    <strong>Full Ingredients List (From Label)</strong>
+                    Kojic Acid, Turmeric, Alkyl Polyglycoside (APG), Glycerin, Decyl Glucoside, Ascorbic Acid (Vitamin C), Retinol, Collagen, Hyaluronic Acid, Sodium Chloride, Aqua, Shea Butter, Glutathione, Vitamin E, Olive Oil, Fragrance, Lemon, Frosted particles.
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW TO USE & PRODUCT SPECIFICATIONS -->
+        <section class="section" id="how-to-use">
+            <div class="split-grid">
+                <div class="info-panel glass">
+                    <h3>How to Use for Best Results</h3>
+                    <ul class="steps-list">
+                        <li>
+                            <span class="step-num">1</span>
+                            <span><strong>Wet your skin:</strong> Splash your face or body with clean, lukewarm water.</span>
+                        </li>
+                        <li>
+                            <span class="step-num">2</span>
+                            <span><strong>Create a rich lather:</strong> Rub the soap gently between your wet palms until a creamy foam forms.</span>
+                        </li>
+                        <li>
+                            <span class="step-num">3</span>
+                            <span><strong>Massage gently:</strong> Apply the lather in circular motions across your face and body.</span>
+                        </li>
+                        <li>
+                            <span class="step-num">4</span>
+                            <span><strong>Rinse & moisturize:</strong> Rinse thoroughly with clean water and follow with your favorite moisturizer (and SPF during the day).</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-panel glass">
+                    <h3>Product Details & Safety</h3>
+                    <table class="meta-table">
+                        <tr><td>Net Content</td><td>100g Bar</td></tr>
+                        <tr><td>Application</td><td>Face & Full Body</td></tr>
+                        <tr><td>Shelf Life</td><td>3 Years (EXP 2029/07/20)</td></tr>
+                        <tr><td>Standard</td><td>QB/T2485 (Type II) — Qualified</td></tr>
+                        <tr><td>Safety Note</td><td>External use only. Keep out of reach of children. Do not swallow. Discontinue if discomfort occurs.</td></tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="section" id="about">
+            <div class="about-card glass">
+                <h2>About Face and Body Soap</h2>
+                <p>
+                    Great skincare shouldn't require a complicated 10-step routine. At Face and Body Soap, we selected this Turmeric & Kojic Acid Face & Body Soap because it brings together the most trusted brightening and hydrating ingredients—Kojic Acid, Turmeric, Vitamin C, Retinol, Collagen, Hyaluronic Acid, and Shea Butter—into one gentle, everyday 100g bar.
+                </p>
+                <p>
+                    Each bar is factory-sealed for freshness with a verified 3-year shelf life (through July 2029), designed for both men and women looking for cleaner, brighter, softer skin from head to toe.
+                </p>
+            </div>
+        </section>
+
+        <!-- ORDER / BUNDLE SECTION -->
+        <section class="section" id="order">
+            <div class="section-head">
+                <h2>Place Your Order</h2>
+                <p>Choose your bundle below and complete your order directly via WhatsApp.</p>
+            </div>
+
+            <div class="order-card glass">
+                <div class="bundle-options" id="bundleOptions">
+                    <button type="button" class="bundle-btn active" onclick="selectBundle(0, this)">
+                        <div class="bundle-title">1 Bar (Starter)</div>
+                        <div class="bundle-price" id="bPrice0">TBD</div>
+                        <div class="bundle-sub">100g Sealed Bar</div>
+                    </button>
+                    <button type="button" class="bundle-btn" onclick="selectBundle(1, this)">
+                        <div class="bundle-title">2 Bars (Glow Duo)</div>
+                        <div class="bundle-price" id="bPrice1">TBD</div>
+                        <div class="bundle-sub">Most Popular</div>
+                    </button>
+                    <button type="button" class="bundle-btn" onclick="selectBundle(2, this)">
+                        <div class="bundle-title">3 Bars (Value Pack)</div>
+                        <div class="bundle-price" id="bPrice2">TBD</div>
+                        <div class="bundle-sub">Best Savings</div>
+                    </button>
+                </div>
+
+                <div class="form-grid">
+                    <input type="text" id="custName" class="glass-input" placeholder="Your Full Name">
+                    <input type="tel" id="custPhone" class="glass-input" placeholder="Phone Number (e.g. 054 123 4567)">
+                    <input type="text" id="custLocation" class="glass-input" placeholder="Delivery Location (e.g. East Legon, Accra)">
+                </div>
+
+                <button type="button" class="btn-whatsapp" onclick="submitWhatsAppOrder()">
+                    Order on WhatsApp
+                </button>
+                <div class="wa-direct-note" id="waDisplayNote">WhatsApp Order Line: Coming Soon</div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Face and Body Soap • All Rights Reserved
+        </footer>
+    </main>
+
+    <script>
+        // ==========================================
+        // FILL IN YOUR WHATSAPP NUMBER & PRICES HERE
+        // ==========================================
+        const STORE_CONFIG = {
+            businessName: "Face and Body Soap",
+            whatsappNumber: null,   // e.g. "233541234567" (no + sign)
+            currency: "GH₵",
+            heroOriginalPrice: null, // Optional strikethrough price e.g. 90
+            bundles: [
+                { label: "1 Bar (Starter)", price: null },
+                { label: "2 Bars (Glow Duo)", price: null },
+                { label: "3 Bars (Value Pack)", price: null }
+            ]
+        };
+
+        let selectedBundleIdx = 0;
+
+        function formatPrice(val) {
+            return val !== null && val !== undefined && val !== ""
+                ? `${STORE_CONFIG.currency}${val}`
+                : "Price TBD";
+        }
+
+        (function initStore() {
+            document.getElementById('heroPriceNow').textContent = formatPrice(STORE_CONFIG.bundles[0].price);
+
+            if (STORE_CONFIG.heroOriginalPrice !== null && STORE_CONFIG.heroOriginalPrice !== "") {
+                document.getElementById('heroPriceOld').textContent = `${STORE_CONFIG.currency}${STORE_CONFIG.heroOriginalPrice}`;
+            }
+
+            STORE_CONFIG.bundles.forEach((b, i) => {
+                document.getElementById(`bPrice${i}`).textContent = formatPrice(b.price);
+            });
+
+            const waNote = document.getElementById('waDisplayNote');
+            waNote.textContent = STORE_CONFIG.whatsappNumber
+                ? `Direct WhatsApp Order Line: +${STORE_CONFIG.whatsappNumber}`
+                : "WhatsApp Order Line: Not configured yet";
+        })();
+
+        function setPhoto(src, btn) {
+            document.getElementById('mainProductImg').src = src;
+            document.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function selectBundle(idx, btn) {
+            selectedBundleIdx = idx;
+            document.querySelectorAll('.bundle-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function submitWhatsAppOrder() {
+            if (!STORE_CONFIG.whatsappNumber) {
+                alert("WhatsApp order number hasn't been added yet. Set whatsappNumber in STORE_CONFIG to activate orders.");
+                return;
+            }
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const loc = document.getElementById('custLocation').value.trim();
+
+            if (!name || !phone || !loc) {
+                alert("Please fill in your name, phone number, and delivery location.");
+                return;
+            }
+
+            const bundle = STORE_CONFIG.bundles[selectedBundleIdx];
+            const priceText = formatPrice(bundle.price);
+            const msg = `Hello ${STORE_CONFIG.businessName}! I'd like to order the Turmeric & Kojic Acid Soap:%0A%0A` +
+                        `• Package: ${bundle.label} (${priceText})%0A` +
+                        `• Name: ${encodeURIComponent(name)}%0A` +
+                        `• Phone: ${encodeURIComponent(phone)}%0A` +
+                        `• Location: ${encodeURIComponent(loc)}`;
+
+            window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
