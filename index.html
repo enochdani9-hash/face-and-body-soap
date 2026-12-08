@@ -515,7 +515,7 @@
             border-color: var(--border-gold);
         }
 
-        .bundle-options { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+        .bundle-options { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
         @media (min-width: 560px) { .bundle-options { grid-template-columns: repeat(3, 1fr); } }
 
         .bundle-btn {
@@ -539,6 +539,90 @@
         .bundle-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
         .bundle-price { font-size: 1.15rem; font-weight: 800; color: var(--amber-light); }
         .bundle-sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+        /* Custom Quantity Selector */
+        .qty-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-bottom: 18px;
+        }
+
+        .qty-label-wrap {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .qty-label-wrap strong {
+            font-size: 0.88rem;
+            color: #ffffff;
+        }
+
+        .qty-label-wrap span {
+            font-size: 0.74rem;
+            color: var(--muted);
+        }
+
+        .qty-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-step-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .qty-step-btn:hover {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: var(--amber);
+        }
+
+        .qty-input {
+            width: 64px;
+            height: 38px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            color: var(--amber-light);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .order-summary-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 12px;
+            padding: 11px 16px;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+        }
+
+        .order-summary-strip strong {
+            color: var(--amber-light);
+            font-size: 1.05rem;
+        }
 
         .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
 
@@ -627,20 +711,20 @@
             <div class="gallery-card glass">
                 <div class="main-img-wrap">
                     <span class="gallery-badge">100g • Face & Body</span>
-                    <img id="mainProductImg" src="1000688307.png" alt="Turmeric & Kojic Acid Face & Body Soap">
+                    <img id="mainProductImg" src="Screenshot%202026-12-08%20192354.png" alt="Turmeric & Kojic Acid Face & Body Soap">
                 </div>
                 <div class="thumbs-row">
-                    <button class="thumb-btn active" onclick="setPhoto('1000688307.png', this)" aria-label="Angle view">
-                        <img src="1000688307.png" alt="Angle view">
+                    <button class="thumb-btn active" onclick="setPhoto('Screenshot%202026-12-08%20192354.png', this)" aria-label="View 1">
+                        <img src="Screenshot%202026-12-08%20192354.png" alt="Soap view 1">
                     </button>
-                    <button class="thumb-btn" onclick="setPhoto('1000688309.png', this)" aria-label="Front view">
-                        <img src="1000688309.png" alt="Front view">
+                    <button class="thumb-btn" onclick="setPhoto('Screenshot%202026-12-08%20192514.png', this)" aria-label="View 2">
+                        <img src="Screenshot%202026-12-08%20192514.png" alt="Soap view 2">
                     </button>
-                    <button class="thumb-btn" onclick="setPhoto('1000688308.png', this)" aria-label="Side texture view">
-                        <img src="1000688308.png" alt="Side texture view">
+                    <button class="thumb-btn" onclick="setPhoto('Screenshot%202026-12-08%20192641.png', this)" aria-label="View 3">
+                        <img src="Screenshot%202026-12-08%20192641.png" alt="Soap view 3">
                     </button>
-                    <button class="thumb-btn" onclick="setPhoto('1000688310.png', this)" aria-label="Ingredients label">
-                        <img src="1000688310.png" alt="Back label & ingredients">
+                    <button class="thumb-btn" onclick="setPhoto('Screenshot%202026-12-08%20192831.png', this)" aria-label="View 4">
+                        <img src="Screenshot%202026-12-08%20192831.png" alt="Soap view 4">
                     </button>
                 </div>
             </div>
@@ -796,30 +880,49 @@
             </div>
         </section>
 
-        <!-- ORDER / BUNDLE SECTION -->
+        <!-- ORDER / BUNDLE & CUSTOM QUANTITY SECTION -->
         <section class="section" id="order">
             <div class="section-head">
                 <h2>Place Your Order</h2>
-                <p>Choose your bundle below and complete your order directly via WhatsApp.</p>
+                <p>Pick a bundle or choose the exact number of soaps you want below.</p>
             </div>
 
             <div class="order-card glass">
                 <div class="bundle-options" id="bundleOptions">
-                    <button type="button" class="bundle-btn active" onclick="selectBundle(0, this)">
+                    <button type="button" class="bundle-btn active" data-qty="1" onclick="selectBundle(0, this)">
                         <div class="bundle-title">1 Bar (Starter)</div>
-                        <div class="bundle-price" id="bPrice0">TBD</div>
+                        <div class="bundle-price" id="bPrice0">Price TBD</div>
                         <div class="bundle-sub">100g Sealed Bar</div>
                     </button>
-                    <button type="button" class="bundle-btn" onclick="selectBundle(1, this)">
+                    <button type="button" class="bundle-btn" data-qty="2" onclick="selectBundle(1, this)">
                         <div class="bundle-title">2 Bars (Glow Duo)</div>
-                        <div class="bundle-price" id="bPrice1">TBD</div>
+                        <div class="bundle-price" id="bPrice1">Price TBD</div>
                         <div class="bundle-sub">Most Popular</div>
                     </button>
-                    <button type="button" class="bundle-btn" onclick="selectBundle(2, this)">
+                    <button type="button" class="bundle-btn" data-qty="3" onclick="selectBundle(2, this)">
                         <div class="bundle-title">3 Bars (Value Pack)</div>
-                        <div class="bundle-price" id="bPrice2">TBD</div>
+                        <div class="bundle-price" id="bPrice2">Price TBD</div>
                         <div class="bundle-sub">Best Savings</div>
                     </button>
+                </div>
+
+                <!-- Custom Quantity Picker -->
+                <div class="qty-bar">
+                    <div class="qty-label-wrap">
+                        <strong>Number of Soaps</strong>
+                        <span>Pick any quantity (1 to 50)</span>
+                    </div>
+                    <div class="qty-controls">
+                        <button type="button" class="qty-step-btn" onclick="stepQuantity(-1)" aria-label="Decrease quantity">−</button>
+                        <input type="number" id="soapQtyInput" class="qty-input" value="1" min="1" max="50" oninput="onQtyInputChange()">
+                        <button type="button" class="qty-step-btn" onclick="stepQuantity(1)" aria-label="Increase quantity">+</button>
+                    </div>
+                </div>
+
+                <!-- Live Order Summary -->
+                <div class="order-summary-strip">
+                    <span id="summaryLabel">Selected: 1 Bar (Starter)</span>
+                    <strong id="summaryTotal">Price TBD</strong>
                 </div>
 
                 <div class="form-grid">
@@ -865,10 +968,9 @@
             supabaseTable: "soap_orders"
         };
 
-        let selectedBundleIdx = 0;
+        let selectedQty = 1;
         let supabaseClient = null;
 
-        // 1. Initialize Meta Pixel dynamically if configured
         function initMetaPixel() {
             if (!STORE_CONFIG.metaPixelId) return;
             !function(f,b,e,v,n,t,s){
@@ -896,7 +998,6 @@
             }
         }
 
-        // 2. Initialize Supabase client if configured
         function initSupabase() {
             if (STORE_CONFIG.supabaseUrl && STORE_CONFIG.supabaseAnonKey && window.supabase) {
                 supabaseClient = window.supabase.createClient(
@@ -912,7 +1013,37 @@
                 : "Price TBD";
         }
 
-        // 3. Boot Store UI
+        function getOrderSelection() {
+            const matched = STORE_CONFIG.bundles.find(b => b.qty === selectedQty);
+            if (matched) {
+                return {
+                    label: matched.label,
+                    qty: matched.qty,
+                    price: matched.price
+                };
+            }
+            const unitPrice = STORE_CONFIG.bundles[0].price;
+            const total = unitPrice !== null && unitPrice !== "" ? Number(unitPrice) * selectedQty : null;
+            return {
+                label: `${selectedQty} Bars (Custom Order)`,
+                qty: selectedQty,
+                price: total
+            };
+        }
+
+        function updateOrderUI() {
+            document.getElementById('soapQtyInput').value = selectedQty;
+
+            document.querySelectorAll('.bundle-btn').forEach(btn => {
+                const bQty = parseInt(btn.getAttribute('data-qty'), 10);
+                btn.classList.toggle('active', bQty === selectedQty);
+            });
+
+            const sel = getOrderSelection();
+            document.getElementById('summaryLabel').textContent = `Selected: ${sel.label}`;
+            document.getElementById('summaryTotal').textContent = formatPrice(sel.price);
+        }
+
         (function initStore() {
             initMetaPixel();
             initSupabase();
@@ -931,6 +1062,8 @@
             waNote.textContent = STORE_CONFIG.whatsappNumber
                 ? `Direct WhatsApp Order Line: +${STORE_CONFIG.whatsappNumber}`
                 : "WhatsApp Order Line: Not configured yet";
+
+            updateOrderUI();
         })();
 
         function setPhoto(src, btn) {
@@ -939,18 +1072,30 @@
             btn.classList.add('active');
         }
 
-        function selectBundle(idx, btn) {
-            selectedBundleIdx = idx;
-            document.querySelectorAll('.bundle-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+        function selectBundle(idx) {
+            selectedQty = STORE_CONFIG.bundles[idx].qty;
+            updateOrderUI();
 
-            const b = STORE_CONFIG.bundles[idx];
+            const sel = getOrderSelection();
             trackPixel('AddToCart', {
-                content_name: b.label,
+                content_name: sel.label,
                 content_type: 'product',
                 currency: STORE_CONFIG.currencyCode,
-                value: Number(b.price) || 0
+                value: Number(sel.price) || 0
             });
+        }
+
+        function stepQuantity(delta) {
+            selectedQty = Math.max(1, Math.min(50, selectedQty + delta));
+            updateOrderUI();
+        }
+
+        function onQtyInputChange() {
+            const raw = parseInt(document.getElementById('soapQtyInput').value, 10);
+            if (!isNaN(raw)) {
+                selectedQty = Math.max(1, Math.min(50, raw));
+                updateOrderUI();
+            }
         }
 
         async function submitWhatsAppOrder() {
@@ -963,22 +1108,20 @@
                 return;
             }
 
-            const bundle = STORE_CONFIG.bundles[selectedBundleIdx];
-            const numericPrice = Number(bundle.price) || 0;
+            const sel = getOrderSelection();
+            const numericPrice = Number(sel.price) || 0;
             const btn = document.getElementById('orderBtn');
 
             btn.disabled = true;
             btn.textContent = "Processing Order...";
 
-            // Track InitiateCheckout & Purchase on Meta Pixel
             trackPixel('InitiateCheckout', {
-                content_name: bundle.label,
-                num_items: bundle.qty,
+                content_name: sel.label,
+                num_items: sel.qty,
                 currency: STORE_CONFIG.currencyCode,
                 value: numericPrice
             });
 
-            // Log Order to Supabase (if configured)
             if (supabaseClient) {
                 try {
                     const { error } = await supabaseClient
@@ -987,9 +1130,9 @@
                             customer_name: name,
                             phone_number: phone,
                             delivery_location: loc,
-                            bundle_label: bundle.label,
-                            quantity: bundle.qty,
-                            total_price: bundle.price !== null ? numericPrice : null
+                            bundle_label: sel.label,
+                            quantity: sel.qty,
+                            total_price: sel.price !== null ? numericPrice : null
                         }]);
                     if (error) console.error("Supabase log error:", error.message);
                 } catch (err) {
@@ -998,8 +1141,8 @@
             }
 
             trackPixel('Purchase', {
-                content_name: bundle.label,
-                num_items: bundle.qty,
+                content_name: sel.label,
+                num_items: sel.qty,
                 currency: STORE_CONFIG.currencyCode,
                 value: numericPrice
             });
@@ -1012,9 +1155,10 @@
                 return;
             }
 
-            const priceText = formatPrice(bundle.price);
+            const priceText = formatPrice(sel.price);
             const msg = `Hello ${STORE_CONFIG.businessName}! I'd like to order the Turmeric & Kojic Acid Soap:%0A%0A` +
-                        `• Package: ${bundle.label} (${priceText})%0A` +
+                        `• Order: ${sel.label} (${priceText})%0A` +
+                        `• Quantity: ${sel.qty}%0A` +
                         `• Name: ${encodeURIComponent(name)}%0A` +
                         `• Phone: ${encodeURIComponent(phone)}%0A` +
                         `• Location: ${encodeURIComponent(loc)}`;
